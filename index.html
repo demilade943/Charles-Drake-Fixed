@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charles | Private Terminal</title>
+    <style>
+        /* Base Theme */
+        body { background-color: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; overflow: hidden; }
+        
+        /* The Blurred Background Teaser */
+        .background-teaser { position: fixed; top: 0; left: 0; width: 100%; height: 100%; filter: blur(15px); opacity: 0.3; z-index: -1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+        /* Container */
+        .terminal { background: #161b22; border: 1px solid #30363d; border-radius: 12px; width: 100%; max-width: 400px; padding: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); position: relative; z-index: 10; text-align: center; }
+        
+        /* Scenes Logic */
+        .scene { display: none; }
+        .scene.active { display: block; }
+
+        /* UI Elements */
+        input { width: 100%; padding: 14px; margin: 15px 0; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: white; text-align: center; font-size: 18px; letter-spacing: 5px; outline: none; box-sizing: border-box; }
+        .btn { background: #238636; color: white; border: none; width: 100%; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        .btn:hover { background: #2ea043; }
+
+        /* Loading Spinner */
+        .spinner { border: 4px solid rgba(255, 255, 255, 0.1); border-left-color: #f1e05a; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Premium Dashboard Style */
+        .match-card { background: #0d1117; padding: 20px; border-radius: 8px; border-left: 5px solid #f1e05a; margin-top: 20px; text-align: left; }
+        .gold-text { color: #f1e05a; font-weight: bold; }
+    </style>
+</head>
+<body onload="notifyEntrance()">
+
+    <div class="background-teaser">
+        <div style="font-size: 40px; font-weight: bold;">[LOCKED CONTENT]</div>
+        <div style="font-size: 20px;">Score: ? - ? | Odds: 50.00</div>
+    </div>
+
+    <div class="terminal">
+        <div id="gate-scene" class="scene active">
+            <h2 style="margin-top: 0;">🔐 Charles Private Terminal</h2>
+            <p style="font-size: 14px; color: #8b949e;">Authorized personnel only. Enter PIN to decrypt data.</p>
+            <input type="password" id="pinInput" placeholder="••••••" maxlength="6">
+            <button class="btn" onclick="processUnlock()">UNLOCK DATA</button>
+            <p style="font-size: 12px; margin-top: 15px; color: #58a6ff; cursor: pointer;">Message Charles for PIN access</p>
+        </div>
+
+        <div id="loading-scene" class="scene">
+            <div class="spinner"></div>
+            <h3 class="gold-text">Establishing Secure Link...</h3>
+            <p style="font-size: 12px; color: #8b949e;">Verifying PIN & Decrypting Package</p>
+        </div>
+
+        <div id="reveal-scene" class="scene">
+            <h2 style="color: #238636;">✅ Data Decrypted</h2>
+            <div class="match-card">
+                <small style="color: #8b949e;">MATCH PREDICTION</small>
+                <h3 style="margin: 5px 0;">Man United vs. Fulham</h3>
+                <div style="font-size: 24px;" class="gold-text">SCORE: 2 - 1</div>
+                <div style="margin-top: 10px;"><strong>Odds: 50.00</strong></div>
+            </div>
+            <p style="font-size: 12px; color: #8b949e; margin-top: 20px;">Verified by Charles Private Network</p>
+        </div>
+    </div>
+
+    <script>
+        const botToken = '8368914920:AAHI2tiRbLzxV70DWKkja9vwuRoQh089MUo';
+        const chatId = '7909543900';
+
+        // 1. Notify Charles when link is opened
+        function notifyEntrance() {
+            const msg = "🔔 Alert: Someone has opened the portal link.";
+            const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(msg)}`;
+            fetch(url);
+        }
+
+        // 2. Logic to handle transitions
+        function processUnlock() {
+            const input = document.getElementById('pinInput').value;
+            
+            if (input === "200909") {
+                // Switch to Loading
+                showScene('loading-scene');
+                
+                // Wait 2.5 seconds, then reveal
+                setTimeout(() => {
+                    showScene('reveal-scene');
+                }, 2500);
+            } else {
+                alert("⚠️ Invalid Access Key. Contact Charles.");
+                document.getElementById('pinInput').value = "";
+            }
+        }
+
+        // Helper function to swap scenes
+        function showScene(sceneId) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            document.getElementById(sceneId).classList.add('active');
+        }
+    </script>
+</body>
+  </html>
+  
